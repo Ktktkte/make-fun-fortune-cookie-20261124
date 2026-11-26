@@ -1,1 +1,1 @@
-The legacy code you curse today was written by a younger, braver you.
+The bug is never in the code you suspect; it is in the code you trust.

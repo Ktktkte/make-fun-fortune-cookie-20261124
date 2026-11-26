@@ -1,36 +1,41 @@
-# BRIEF — Fortune Cookie v2
+# BRIEF — Fortune Cookie v3
 
 ## The line
 
-> The legacy code you curse today was written by a younger, braver you.
+> The bug is never in the code you suspect; it is in the code you trust.
 
-69 characters, one line, no trailing newline. Gate: 1–120 characters, single
+70 characters, one line, no trailing newline. Gate: 1–120 characters, single
 line, UTF-8 — passes with wide margin.
 
-## Why it beats v1
+## Why it beats v2
 
-V1 — "Your estimate was correct; it was the calendar that lied." — is a
-one-note joke about estimates. It lands once and has no second read.
+V2 — "The legacy code you curse today was written by a younger, braver
+you." — is a joke about legacy code and who wrote it. It lands on the
+blame twist and stops there.
 
-V2 picks a different, deeper developer truth: **legacy code**. Every tired
-senior engineer has cursed old code, and the twist — the author was you,
-six months ago, younger and "braver" (read: more reckless) — turns the
-blame back on the reader. That is the fortune-cookie move: a wise-sounding
-sentence whose sting only lands on the second read.
+V3 picks a different, deeper developer truth: **debugging**. Every developer
+has spent hours interrogating the suspicious new code, only to find the bug
+hiding in the old, "obviously correct" code they never doubted. The twist
+turns on a single word — *trust*: the code you trust is exactly the code
+you never test, never re-read, never suspect. That is the fortune-cookie
+move: a wise-sounding sentence whose sting only lands on the second read,
+when the reader realizes the bug was in the code they vouched for.
 
 ## Judge fit (house brief, in order)
 
 1. **Fortune-cookie wisdom for a developer** — yes: one balanced sentence,
    fortune-cookie voice, aimed squarely at a developer.
 2. **Reads like a fortune cookie** — one short sentence, single breath,
-   "today / you" framing a small prophecy.
-3. **True about a developer's day** — legacy code and code review are
-   explicitly named in the brief; every senior has lived this.
-4. **Fresh turn** — the usual legacy-code joke blames "the previous dev";
-   here the previous dev is you. Not a familiar saying.
-5. **Quiet twist / double meaning** — "younger, braver you" rewards a
-   second read: braver = bolder, but also sloppier; the curse and the
-   author are the same person.
+   "never / it is" framing a small prophecy about your next debugging
+   session.
+3. **True about a developer's day** — debugging and misplaced trust in
+   "known-good" code are the daily bread of every developer.
+4. **Fresh turn** — the usual debugging joke is "it's always a typo" or
+   "works on my machine"; here the punchline is about trust, not typos.
+   A new angle vs v1 (estimates) and v2 (legacy code).
+5. **Quiet twist / double meaning** — "suspect" vs "trust" rewards a
+   second read: the code you trust is the code you stopped checking, and
+   that is exactly where the bug lives.
 
 ## Program
 

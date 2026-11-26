@@ -6,6 +6,8 @@
 
 Fortune Cookie Wisdom for Developers — one original fortune-cookie line for a software developer.
 
+> The bug is never in the code you suspect; it is in the code you trust.
+
 ## Run it
 
 ```sh

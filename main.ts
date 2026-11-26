@@ -1,4 +1,4 @@
-// Fortune Cookie Wisdom for Developers — v2 entry program.
+// Fortune Cookie Wisdom for Developers — v3 entry program.
 // Reads the single fortune line from entry.txt next to this script and
 // writes it byte-for-byte to $MAKEFUN_OUTPUT_DIR/entry.txt.
 // Plain JavaScript, no dependencies, no network, deterministic.
