@@ -1,18 +1,27 @@
-// fortune-cookie-20261124 — writes the fortune line in entry.txt to /output/entry.txt
+// Fortune Cookie Wisdom for Developers — v2 entry program.
+// Reads the single fortune line from entry.txt next to this script and
+// writes it byte-for-byte to $MAKEFUN_OUTPUT_DIR/entry.txt.
+// Plain JavaScript, no dependencies, no network, deterministic.
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
-import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const here = dirname(fileURLToPath(import.meta.url));
-const text = readFileSync(join(here, "entry.txt"), "utf8");
-if (text.length < 1 || text.length > 120 || text.trim().length === 0) {
-  throw new Error("entry.txt must be 1 to 120 characters, not only white space");
+const MAX_CHARS = 120;
+
+// Gate: the house scorer accepts UTF-8 text of 1 to 120 characters, not
+// only whitespace. A single line keeps it a fortune cookie, not a paragraph.
+function validateEntry(text) {
+  if (text.length === 0) throw new Error("entry.txt is empty");
+  if (text.trim().length === 0) throw new Error("entry.txt is only whitespace");
+  if (text.includes("\n") || text.includes("\r")) throw new Error("entry must be a single line");
+  if ([...text].length > MAX_CHARS) throw new Error("entry exceeds " + MAX_CHARS + " characters");
 }
-const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+
+const scriptDir = dirname(fileURLToPath(import.meta.url));
+const text = readFileSync(join(scriptDir, "entry.txt"), "utf8");
+validateEntry(text);
+
+const outDir = process.env.MAKEFUN_OUTPUT_DIR;
+if (!outDir) throw new Error("MAKEFUN_OUTPUT_DIR is not set");
 mkdirSync(outDir, { recursive: true });
-const outPath = join(outDir, "entry.txt");
-writeFileSync(outPath, text);
-// Read back what was written and refuse to finish silently on a mismatch.
-if (readFileSync(outPath, "utf8") !== text) {
-  throw new Error("read-back mismatch: /output/entry.txt does not match entry.txt");
-}
+writeFileSync(join(outDir, "entry.txt"), text, "utf8");
